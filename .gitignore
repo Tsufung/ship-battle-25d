@@ -1,0 +1,12 @@
+# Dependencies & build output
+node_modules/
+dist/
+.vite/
+
+# Local raw source packs (processed assets are already in public/assets/)
+raw_sfx/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.log

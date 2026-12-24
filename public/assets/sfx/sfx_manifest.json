@@ -1,0 +1,188 @@
+{
+  "cannon_01": {
+    "file": "assets/sfx/cannon_01.mp3",
+    "duration": 1.223,
+    "license": "CC0-1.0 Universal",
+    "source": "lavenderdotpet/CC0-Public-Domain-Sounds/25-CC0-bang-sfx/cannon_01.ogg"
+  },
+  "cannon_02": {
+    "file": "assets/sfx/cannon_02.mp3",
+    "duration": 1.795,
+    "license": "CC0-1.0 Universal",
+    "source": "lavenderdotpet/CC0-Public-Domain-Sounds/25-CC0-bang-sfx/cannon_02.ogg"
+  },
+  "cannon_03": {
+    "file": "assets/sfx/cannon_03.mp3",
+    "duration": 0.83,
+    "license": "CC0-1.0 Universal",
+    "source": "lavenderdotpet/CC0-Public-Domain-Sounds/25-CC0-bang-sfx/cannon_03.ogg"
+  },
+  "cannon_04": {
+    "file": "assets/sfx/cannon_04.mp3",
+    "duration": 0.907,
+    "license": "CC0-1.0 Universal",
+    "source": "lavenderdotpet/CC0-Public-Domain-Sounds/25-CC0-bang-sfx/cannon_04.ogg"
+  },
+  "hull_explosion": {
+    "file": "assets/sfx/hull_explosion.mp3",
+    "duration": 0.463,
+    "license": "CC0-1.0 Universal",
+    "source": "lavenderdotpet/CC0-Public-Domain-Sounds/100-CC0-SFX/explosion.ogg"
+  },
+  "wood_creak_01": {
+    "file": "assets/sfx/wood_creak_01.mp3",
+    "duration": 0.589,
+    "license": "CC0-1.0 Universal",
+    "source": "lavenderdotpet/CC0-Public-Domain-Sounds/kenney_rpgaudio/Audio/creak1.ogg"
+  },
+  "wood_creak_02": {
+    "file": "assets/sfx/wood_creak_02.mp3",
+    "duration": 0.823,
+    "license": "CC0-1.0 Universal",
+    "source": "lavenderdotpet/CC0-Public-Domain-Sounds/kenney_rpgaudio/Audio/creak2.ogg"
+  },
+  "wood_creak_03": {
+    "file": "assets/sfx/wood_creak_03.mp3",
+    "duration": 0.318,
+    "license": "CC0-1.0 Universal",
+    "source": "lavenderdotpet/CC0-Public-Domain-Sounds/kenney_rpgaudio/Audio/creak3.ogg"
+  },
+  "wood_creak_04": {
+    "file": "assets/sfx/wood_creak_04.mp3",
+    "duration": 0.625,
+    "license": "CC0-1.0 Universal",
+    "source": "lavenderdotpet/CC0-Public-Domain-Sounds/100-CC0-wood-metal-SFX/wood_squeak_01.ogg"
+  },
+  "wood_break_01": {
+    "file": "assets/sfx/wood_break_01.mp3",
+    "duration": 0.534,
+    "license": "CC0-1.0 Universal",
+    "source": "lavenderdotpet/CC0-Public-Domain-Sounds/100-CC0-wood-metal-SFX/wood_breaking_01.ogg"
+  },
+  "wood_break_02": {
+    "file": "assets/sfx/wood_break_02.mp3",
+    "duration": 0.569,
+    "license": "CC0-1.0 Universal",
+    "source": "lavenderdotpet/CC0-Public-Domain-Sounds/100-CC0-wood-metal-SFX/wood_breaking_02.ogg"
+  },
+  "wood_crack_01": {
+    "file": "assets/sfx/wood_crack_01.mp3",
+    "duration": 0.168,
+    "license": "CC0-1.0 Universal",
+    "source": "lavenderdotpet/CC0-Public-Domain-Sounds/100-CC0-wood-metal-SFX/wood_cracking_01.ogg"
+  },
+  "wood_crack_02": {
+    "file": "assets/sfx/wood_crack_02.mp3",
+    "duration": 0.298,
+    "license": "CC0-1.0 Universal",
+    "source": "lavenderdotpet/CC0-Public-Domain-Sounds/100-CC0-wood-metal-SFX/wood_cracking_03.ogg"
+  },
+  "collision_slam_01": {
+    "file": "assets/sfx/collision_slam_01.mp3",
+    "duration": 0.454,
+    "license": "CC0-1.0 Universal",
+    "source": "lavenderdotpet/CC0-Public-Domain-Sounds/100-CC0-wood-metal-SFX/wood_slam_01.ogg"
+  },
+  "collision_slam_02": {
+    "file": "assets/sfx/collision_slam_02.mp3",
+    "duration": 0.562,
+    "license": "CC0-1.0 Universal",
+    "source": "lavenderdotpet/CC0-Public-Domain-Sounds/100-CC0-wood-metal-SFX/wood_slam_03.ogg"
+  },
+  "grounding_scrape": {
+    "file": "assets/sfx/grounding_scrape.mp3",
+    "duration": 0.679,
+    "license": "CC0-1.0 Universal",
+    "source": "lavenderdotpet/CC0-Public-Domain-Sounds/100-cc0-sfx-2/sfx100v2_stones_01.ogg"
+  },
+  "sail_flap_01": {
+    "file": "assets/sfx/sail_flap_01.mp3",
+    "duration": 0.809,
+    "license": "CC0-1.0 Universal",
+    "source": "lavenderdotpet/CC0-Public-Domain-Sounds/kenney_rpgaudio/Audio/cloth1.ogg"
+  },
+  "sail_flap_02": {
+    "file": "assets/sfx/sail_flap_02.mp3",
+    "duration": 0.585,
+    "license": "CC0-1.0 Universal",
+    "source": "lavenderdotpet/CC0-Public-Domain-Sounds/kenney_rpgaudio/Audio/cloth3.ogg"
+  },
+  "sail_flap_03": {
+    "file": "assets/sfx/sail_flap_03.mp3",
+    "duration": 0.534,
+    "license": "CC0-1.0 Universal",
+    "source": "lavenderdotpet/CC0-Public-Domain-Sounds/Micro Pack - Organic Wooshes/Gentle Swish.wav"
+  },
+  "splash_heavy_01": {
+    "file": "assets/sfx/splash_heavy_01.mp3",
+    "duration": 0.914,
+    "license": "CC0-1.0 Universal",
+    "source": "lavenderdotpet/CC0-Public-Domain-Sounds/100-CC0-SFX/splash_01.ogg"
+  },
+  "splash_heavy_02": {
+    "file": "assets/sfx/splash_heavy_02.mp3",
+    "duration": 0.827,
+    "license": "CC0-1.0 Universal",
+    "source": "lavenderdotpet/CC0-Public-Domain-Sounds/100-CC0-SFX/splash_02.ogg"
+  },
+  "splash_spray_01": {
+    "file": "assets/sfx/splash_spray_01.mp3",
+    "duration": 0.739,
+    "license": "CC0-1.0 Universal",
+    "source": "lavenderdotpet/CC0-Public-Domain-Sounds/40-cc0-water-splash-slime-sfx/splash_01.ogg"
+  },
+  "splash_spray_02": {
+    "file": "assets/sfx/splash_spray_02.mp3",
+    "duration": 1.002,
+    "license": "CC0-1.0 Universal",
+    "source": "lavenderdotpet/CC0-Public-Domain-Sounds/40-cc0-water-splash-slime-sfx/splash_04.ogg"
+  },
+  "splash_spray_03": {
+    "file": "assets/sfx/splash_spray_03.mp3",
+    "duration": 0.665,
+    "license": "CC0-1.0 Universal",
+    "source": "lavenderdotpet/CC0-Public-Domain-Sounds/40-cc0-water-splash-slime-sfx/splash_08.ogg"
+  },
+  "thunder_01": {
+    "file": "assets/sfx/thunder_01.mp3",
+    "duration": 5.027,
+    "license": "CC0-1.0 Universal",
+    "source": "lavenderdotpet/CC0-Public-Domain-Sounds/100-cc0-sfx-2/sfx100v2_thunder_01.ogg"
+  },
+  "loop_water_calm": {
+    "file": "assets/sfx/loop_water_calm.mp3",
+    "duration": 2.637,
+    "license": "CC0-1.0 Universal",
+    "source": "lavenderdotpet/CC0-Public-Domain-Sounds/40-cc0-water-splash-slime-sfx/loop_water_01.ogg"
+  },
+  "loop_water_rough": {
+    "file": "assets/sfx/loop_water_rough.mp3",
+    "duration": 2.847,
+    "license": "CC0-1.0 Universal",
+    "source": "lavenderdotpet/CC0-Public-Domain-Sounds/30-cc0-sfx-loops/water_flowing.ogg"
+  },
+  "loop_rain": {
+    "file": "assets/sfx/loop_rain.mp3",
+    "duration": 5.727,
+    "license": "CC0-1.0 Universal",
+    "source": "lavenderdotpet/CC0-Public-Domain-Sounds/40-cc0-water-splash-slime-sfx/loop_rain.ogg"
+  },
+  "loop_flood_bubbles": {
+    "file": "assets/sfx/loop_flood_bubbles.mp3",
+    "duration": 8.634,
+    "license": "CC0-1.0 Universal",
+    "source": "lavenderdotpet/CC0-Public-Domain-Sounds/40-cc0-water-splash-slime-sfx/loop_bubbles_02.ogg"
+  },
+  "loop_ocean_surf": {
+    "file": "assets/sfx/loop_ocean_surf.mp3",
+    "duration": 5.425,
+    "license": "CC0-1.0 Universal",
+    "source": "lavenderdotpet/CC0-Public-Domain-Sounds/BB_2HTC Samples Vol 4 Addendum/Weird/2023-10-15 Seafoam - Quiet Waves.wav"
+  },
+  "loop_wind_gale": {
+    "file": "assets/sfx/loop_wind_gale.mp3",
+    "duration": 2.998,
+    "license": "CC0-1.0 Universal",
+    "source": "lavenderdotpet/CC0-Public-Domain-Sounds/100-cc0-sfx-2/sfx100v2_loop_ambient_02.ogg"
+  }
+}
