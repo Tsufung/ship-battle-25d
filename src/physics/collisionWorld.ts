@@ -9,13 +9,18 @@
  *   2. Shallow Sandbar / Coral Shoal (`0 < sdf < shoalMargin`) -> keel grounding ("mac can"), bottom drag & list!
  */
 
-import type { Renderer, Sprite } from 'pixi.js';
-
-export interface ColliderStamp {
-  sprite: Sprite;
+export interface RawColliderStamp {
+  image: CanvasImageSource;
+  imgWidth: number;
+  imgHeight: number;
+  x: number;
+  y: number;
+  scaleX: number;
+  scaleY: number;
+  rotation: number;
+  anchorX?: number;
+  anchorY?: number;
   kind: 'island' | 'rock' | 'pier';
-  /** How much outer sandy beach fringe (in local sprite px) is shallow grounding water rather than solid rock/cliff */
-  beachGroundingTrimPx?: number;
 }
 
 export interface GroundingAndCollisionQuery {
@@ -50,9 +55,10 @@ export class NavalCollisionWorld {
   }
 
   /**
-   * Rasterizes exact sprite silhouettes onto an offscreen canvas and computes a 2-pass Chamfer Euclidean SDF
+   * Rasterizes exact sprite silhouettes onto an offscreen canvas and computes a 2-pass Chamfer Euclidean SDF.
+   * Pure Canvas2D — zero PixiJS or Three.js coupling.
    */
-  public buildFromSprites(renderer: Renderer, stamps: ColliderStamp[]): void {
+  public buildFromImageStamps(stamps: RawColliderStamp[]): void {
     const canvas = document.createElement('canvas');
     canvas.width = GRID_RES;
     canvas.height = GRID_RES;
@@ -62,21 +68,14 @@ export class NavalCollisionWorld {
     const toGrid = (w: number) => ((w + WORLD_HALF) / (WORLD_HALF * 2)) * GRID_RES;
     const scaleFactor = GRID_RES / (WORLD_HALF * 2);
 
-    // 1. Draw exact RGBA silhouettes of islands, rocks, piers & bridge onto separate mask passes
-    // Red = full island/shoal silhouette, Green = solid core, Blue = kind (80=island, 170=rock, 250=pier)
     for (const st of stamps) {
-      const sp = st.sprite;
-      const src = sp.texture.source.resource as CanvasImageSource | null;
-      if (!src) continue;
-
-      const texW = sp.texture.width;
-      const texH = sp.texture.height;
-
+      const ax = st.anchorX ?? 0.5;
+      const ay = st.anchorY ?? 0.5;
       ctx.save();
-      ctx.translate(toGrid(sp.x), toGrid(sp.y));
-      ctx.rotate(sp.rotation);
-      ctx.scale(sp.scale.x * scaleFactor, sp.scale.y * scaleFactor);
-      ctx.drawImage(src, -texW * sp.anchor.x, -texH * sp.anchor.y, texW, texH);
+      ctx.translate(toGrid(st.x), toGrid(st.y));
+      ctx.rotate(st.rotation);
+      ctx.scale(st.scaleX * scaleFactor, st.scaleY * scaleFactor);
+      ctx.drawImage(st.image, -st.imgWidth * ax, -st.imgHeight * ay, st.imgWidth, st.imgHeight);
       ctx.restore();
     }
 
@@ -86,24 +85,16 @@ export class NavalCollisionWorld {
       anyMask[i] = fullAlpha[i * 4 + 3] > 65 ? 1 : 0;
     }
 
-    // Also stamp hazard kind & solid core (erode islands slightly by 2 cells so the wet outer beach rim is a shallow grounding sandbar, while rocks & piers remain 100% hard solid!)
     ctx.clearRect(0, 0, GRID_RES, GRID_RES);
     for (const st of stamps) {
       if (st.kind === 'island') continue;
-      const sp = st.sprite;
-      const src = sp.texture.source.resource as CanvasImageSource | null;
-      if (!src) continue;
+      const ax = st.anchorX ?? 0.5;
+      const ay = st.anchorY ?? 0.5;
       ctx.save();
-      ctx.translate(toGrid(sp.x), toGrid(sp.y));
-      ctx.rotate(sp.rotation);
-      ctx.scale(sp.scale.x * scaleFactor, sp.scale.y * scaleFactor);
-      ctx.drawImage(
-        src,
-        -sp.texture.width * sp.anchor.x,
-        -sp.texture.height * sp.anchor.y,
-        sp.texture.width,
-        sp.texture.height
-      );
+      ctx.translate(toGrid(st.x), toGrid(st.y));
+      ctx.rotate(st.rotation);
+      ctx.scale(st.scaleX * scaleFactor, st.scaleY * scaleFactor);
+      ctx.drawImage(st.image, -st.imgWidth * ax, -st.imgHeight * ay, st.imgWidth, st.imgHeight);
       ctx.restore();
     }
     const hardPropsAlpha = ctx.getImageData(0, 0, GRID_RES, GRID_RES).data;

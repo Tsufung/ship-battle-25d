@@ -1,19 +1,22 @@
 {
-  "name": "ship-battle-25d-lookdev",
-  "version": "0.2.0",
+  "name": "ship-battle-3d-webgl2",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
-  "description": "Hand-painted 2.5D Naval Battleship Demo: Gerstner & Rogue Waves, 6DOF Deformable Mesh Physics, SDF Collisions, Deterministic Ballistics & Spatial CC0 Audio (60 FPS HTML5 / Android)",
+  "description": "ART LOCK Hand-Painted 3D Naval Battle (Three.js + WebGL2): Volumetric Gerstner & Rogue Waves, 6DOF Full-Keel Hulls, 5 Ammo Types, Tactical AI & CC0 Spatial Audio",
   "license": "MIT",
   "scripts": {
     "dev": "vite --host 0.0.0.0 --port 4175",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview --host 0.0.0.0 --port 4175",
+    "preview": "node server.mjs",
     "slice:art": "python tools/extract_sprites.py",
-    "test:verify": "node tools/verify_demo.mjs"
+    "test:verify": "node tools/verify_threejs_all.mjs",
+    "bench:compare": "node tools/benchmark_runner.mjs dist threejs-v0.3.0 4192"
   },
   "dependencies": {
-    "pixi.js": "^8.6.6"
+    "@types/three": "^0.172.0",
+    "pixi.js": "^8.6.6",
+    "three": "^0.172.0"
   },
   "devDependencies": {
     "playwright-core": "^1.50.0",

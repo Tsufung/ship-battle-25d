@@ -4,7 +4,9 @@ import { extname, isAbsolute, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import os from 'node:os';
 
-const root = resolve(fileURLToPath(new URL('./dist', import.meta.url)));
+const projectDir = resolve(fileURLToPath(new URL('.', import.meta.url)));
+const threeDist = resolve(projectDir, 'dist');
+const pixiBackupDist = resolve(projectDir, 'backups', 'pixijs-v0.2.0-dist');
 const port = Number(process.env.PORT || 4175);
 
 const MIME = {
@@ -16,6 +18,8 @@ const MIME = {
   '.jpg': 'image/jpeg',
   '.webp': 'image/webp',
   '.svg': 'image/svg+xml',
+  '.mp3': 'audio/mpeg',
+  '.ogg': 'audio/ogg',
   '.ico': 'image/x-icon',
 };
 
@@ -32,9 +36,21 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  const rel = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');
-  const target = resolve(root, rel);
-  const relCheck = relative(root, target);
+  // Side-by-side route `/pixijs-v020/` preserves original PixiJS v0.2.0 untouched for direct comparison!
+  let baseDir = threeDist;
+  let relPath = pathname;
+  if (pathname === '/pixijs-v020') {
+    res.writeHead(302, { Location: '/pixijs-v020/' }).end();
+    return;
+  }
+  if (pathname.startsWith('/pixijs-v020/')) {
+    baseDir = pixiBackupDist;
+    relPath = pathname.slice('/pixijs-v020'.length);
+  }
+
+  const rel = relPath === '/' ? 'index.html' : relPath.replace(/^\/+/, '');
+  const target = resolve(baseDir, rel);
+  const relCheck = relative(baseDir, target);
   if (relCheck === '..' || relCheck.startsWith(`..${sep}`) || isAbsolute(relCheck)) {
     res.writeHead(403).end('Forbidden');
     return;
@@ -64,9 +80,11 @@ server.listen(port, '0.0.0.0', () => {
       if (net.family === 'IPv4' && !net.internal) lanIps.push(net.address);
     }
   }
-  console.log(`ShipBattle 2.5D Demo listening on:`);
-  console.log(`  Local:   http://localhost:${port}/`);
+  console.log(`ShipBattle Three.js WebGL2 (v0.3.0) + PixiJS Backup Server listening on:`);
+  console.log(`  Three.js (PC):      http://localhost:${port}/`);
+  console.log(`  PixiJS Backup (PC): http://localhost:${port}/pixijs-v020/`);
   for (const ip of lanIps) {
-    console.log(`  Mobile:  http://${ip}:${port}/`);
+    console.log(`  Three.js (Mobile):  http://${ip}:${port}/`);
+    console.log(`  PixiJS (Mobile):    http://${ip}:${port}/pixijs-v020/`);
   }
 });

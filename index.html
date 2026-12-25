@@ -9,7 +9,7 @@
     <meta name="theme-color" content="#072b3d" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <title>ShipBattle 2.5D — Sóng Gerstner, Vật Lý 6DOF, Đạn Đạo & Âm Thanh Không Gian</title>
+    <title>ShipBattle 3D (Three.js + WebGL2) — Sóng Gerstner Thể Tích, Vật Lý 6DOF & Hải Chiến</title>
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='50'%3E%E2%9A%93%3C/text%3E%3C/svg%3E"
@@ -22,203 +22,225 @@
     />
   </head>
   <body>
-    <div id="canvas-stage" aria-label="Khung cảnh hải chiến 2.5D vẽ tay"></div>
+    <div id="canvas-stage" aria-label="Khung cảnh hải chiến 3D vẽ tay Three.js WebGL2"></div>
 
-    <!-- Rogue Wave / Grounding / Capsize Alert Toast -->
+    <!-- Alert Banner -->
     <div id="naval-alert-banner" class="naval-alert-banner hidden"></div>
 
     <!-- Boot Loading Curtain -->
     <div id="boot-loader" class="boot-loader">
       <div class="boot-card">
         <div class="boot-compass">⚓</div>
-        <h1 class="boot-title">SHIP BATTLE 2.5D</h1>
-        <p class="boot-subtitle">Sóng Gerstner • Vật Lý 6DOF • Đạn Đạo Thực • SFX Thu Âm CC0</p>
+        <h1 class="boot-title">SHIP BATTLE 3D</h1>
+        <p class="boot-subtitle">Three.js WebGL2 • ART LOCK Tranh Vẽ Tay • Sóng Gerstner 3D • 6DOF & AI</p>
         <div class="boot-bar-track">
           <div id="boot-bar-fill" class="boot-bar-fill"></div>
         </div>
-        <p id="boot-status" class="boot-status">Đang khởi tạo hải đồ...</p>
+        <p id="boot-status" class="boot-status">Đang khởi tạo đại dương WebGL2...</p>
       </div>
     </div>
 
-    <!-- Top Floating Status & Telemetry Bar -->
+    <!-- Top Floating Status & 3-Camera Bar -->
     <header class="hud-top-bar">
       <div class="vessel-badge">
         <span class="badge-anchor">⚓</span>
         <div class="vessel-meta">
           <div class="vessel-title-row">
-            <strong id="hud-ship-name">Hải Quái Đỏ (Crimson Kraken)</strong>
+            <strong id="hud-ship-name">Hải Quái Đỏ</strong>
             <span id="hud-fps-pill" class="fps-pill">60 FPS</span>
             <span id="hud-physics-tag" class="phys-pill hidden">MẮC CẠN</span>
           </div>
           <div class="vessel-sub-row">
             <span id="hud-sea-state">Sóng nhẹ</span>
             <span class="dot-sep">•</span>
-            <span id="hud-pose-info">Nghiêng: 0° • Chúi: 0°</span>
+            <span id="hud-pose-info">Nghiêng: 0° • Mũi: 0°</span>
             <span class="dot-sep">•</span>
-            <span id="hud-hull-state">Thân: 100%</span>
+            <span id="hud-hull-state">Vỏ: 100% • Buồm: 100%</span>
           </div>
         </div>
       </div>
 
       <div class="quick-cam-tools">
-        <button id="btn-audio-quick" class="icon-pill" title="Bật / Tắt Âm thanh không gian">
-          🔊 <span id="lbl-audio-quick">Bật âm</span>
+        <div class="cam-mode-group" role="group" aria-label="Chế độ Camera">
+          <button class="icon-pill cam-btn active" data-cam="chase" title="Third-Person Chase sau lái (Phím C)">
+            ⚓ Sau Lái
+          </button>
+          <button class="icon-pill cam-btn" data-cam="top_down" title="Top-Down 2.5D Hải Đồ (Phím C)">
+            🗺️ Top-Down
+          </button>
+          <button class="icon-pill cam-btn" data-cam="cinematic" title="Góc nhìn Điện ảnh chéo (Phím C)">
+            🎬 Điện Ảnh
+          </button>
+        </div>
+        <button id="btn-audio-quick" class="icon-pill" title="Bật / Tắt Âm thanh">
+          🔊 <span id="lbl-audio-quick">SFX</span>
         </button>
-        <button id="btn-rogue-quick" class="icon-pill rogue-pill" title="Tạo Sóng Khổng Lồ (Rogue Wave)">
+        <button id="btn-rogue-quick" class="icon-pill rogue-pill" title="Triệu hồi Sóng Khổng Lồ 3D">
           🌊 Sóng Thần
         </button>
         <button id="btn-zoom-in" class="icon-pill" title="Phóng to">＋</button>
         <button id="btn-zoom-out" class="icon-pill" title="Thu nhỏ">－</button>
-        <button id="btn-cam-follow" class="icon-pill active" title="Camera bám theo tàu">🎯</button>
       </div>
     </header>
 
-    <!-- Dual Multi-Touch Virtual Joysticks & Dedicated Fire/Reload HUD -->
+    <!-- Tactical Helm, Sail Trim, 5-Ammo Selector & Dual-Broadside Combat HUD -->
     <div id="mobile-touch-hud" class="mobile-touch-hud">
+      <!-- Left: Helm Joystick + Sail Reef/Unfurl Step Controls -->
       <div class="touch-left-cluster">
         <div id="joy-left-zone" class="joy-zone">
-          <div class="joy-ring-label">LÁI & BUỒM</div>
+          <div class="joy-ring-label">BÁNH LÁI (WASD)</div>
           <div id="joy-left-knob" class="joy-knob">☸</div>
+        </div>
+        <div class="sail-trim-stack">
+          <button id="btn-sail-up" class="sail-step-btn" title="Căng thêm buồm (W)">▲ Căng</button>
+          <span id="lbl-sail-readout" class="sail-readout">Buồm 65%</span>
+          <button id="btn-sail-down" class="sail-step-btn" title="Thu buồm / Lùi (S)">▼ Thu</button>
         </div>
       </div>
 
+      <!-- Center: 5 Naval Ammunition Types -->
+      <div id="ammo-bar" class="ammo-bar" role="radiogroup" aria-label="5 Loại Đạn Hải Pháo"></div>
+
+      <!-- Right: Independent Port & Starboard Broadside Fire Buttons -->
       <div class="touch-right-cluster">
-        <button id="btn-touch-fire" class="touch-fire-btn" aria-label="Khai hỏa đại bác">
-          <span class="fire-icon">🔥</span>
-          <span id="lbl-touch-reload" class="fire-lbl">KHAI HỎA</span>
+        <button id="btn-fire-port" class="broadside-fire-btn" title="Khai hỏa pháo Mạn Trái (Phím Q)">
+          <span class="bs-arrow">◀🔥</span>
+          <span id="lbl-fire-port" class="bs-lbl">MẠN TRÁI (Q)</span>
         </button>
-        <div id="joy-right-zone" class="joy-zone aim-zone">
-          <div class="joy-ring-label">NGẮM PHÁO</div>
-          <div id="joy-right-knob" class="joy-knob aim-knob">⊕</div>
-        </div>
+        <button id="btn-fire-star" class="broadside-fire-btn" title="Khai hỏa pháo Mạn Phải (Phím E)">
+          <span class="bs-arrow">🔥▶</span>
+          <span id="lbl-fire-star" class="bs-lbl">MẠN PHẢI (E)</span>
+        </button>
       </div>
     </div>
 
-    <!-- Collapsible Director's Control Panel -->
-    <aside id="director-panel" class="director-panel collapsed-mobile-default">
+    <!-- Collapsible Developer Test Panel -->
+    <aside id="director-panel" class="director-panel collapsed">
       <div class="panel-header" id="panel-header-toggle">
         <div class="panel-header-left">
           <span class="compass-rose">🧭</span>
           <div>
-            <h2 class="panel-title">BẢNG ĐIỀU KHIỂN VẬT LÝ & HIỆU ỨNG</h2>
-            <p class="panel-caption">PC: WASD lái + Chuột ngắm/bắn • Mobile: 2 Joystick + Nút Bắn</p>
+            <h2 class="panel-title">BẢNG KIỂM THỬ DEVELOPER (THREE.JS 3D)</h2>
+            <p class="panel-caption">Tàu 3D • 5 Đạn Dược • AI Hải Chiến • Sóng Gerstner • Đo FPS Thực</p>
           </div>
         </div>
         <button id="btn-toggle-panel" class="panel-collapse-btn" aria-label="Thu gọn hoặc mở rộng bảng">
-          ▾
+          ▴
         </button>
       </div>
 
       <nav class="panel-tabs" role="tablist">
-        <button class="tab-btn active" data-tab="ships">⛵ Tàu & 6DOF</button>
-        <button class="tab-btn" data-tab="combat">🎯 Pháo & Hư Hại</button>
-        <button class="tab-btn" data-tab="weather">🌊 Sóng & Bão</button>
-        <button class="tab-btn" data-tab="audio">🔊 SFX Thực</button>
+        <button class="tab-btn active" data-tab="ships">⛵ Tàu & AI</button>
+        <button class="tab-btn" data-tab="combat">💣 Đạn & Lật</button>
+        <button class="tab-btn" data-tab="weather">🌊 Sóng 3D</button>
+        <button class="tab-btn" data-tab="audio">📊 FPS & SFX</button>
       </nav>
 
       <div class="panel-body">
-        <!-- TAB 1: SHIPS, 6DOF PHYSICS & CONTROLS -->
+        <!-- TAB 1: SHIPS, AI & WIND -->
         <section id="tab-ships" class="tab-pane active">
           <div class="control-group">
-            <label class="group-label">Chọn Chiến Hạm (Khác Trọng Tải, Mớn Nước & Bán Kính Quay)</label>
+            <label class="group-label">Tàu Người Chơi (5 Thân Tàu 3D Boong + Mạn + Sống Đáy)</label>
             <div id="ship-selector-grid" class="ship-grid"></div>
           </div>
 
           <div class="control-group two-col">
-            <button id="btn-toggle-patrol" class="action-btn active">⛵ AI Tự Hành: BẬT</button>
-            <button id="btn-toggle-aimhud" class="action-btn active">⊕ Tâm Đạn Đạo: BẬT</button>
+            <button id="btn-toggle-aicombat" class="action-btn active">⚔️ AI Chiến Đấu: BẬT</button>
+            <button id="btn-toggle-aipatrol" class="action-btn active">⛵ AI Cơ Động: BẬT</button>
+          </div>
+
+          <div class="control-group two-col">
+            <button id="btn-toggle-arcs" class="action-btn active">📐 Góc Khai Hỏa: BẬT</button>
+            <button id="btn-recenter-cam" class="action-btn">🎯 Reset Góc Camera</button>
           </div>
 
           <div class="control-group">
             <div class="slider-header">
-              <span>Tải trọng hàng & đạn (Ảnh hưởng quán tính & mắc cạn)</span>
+              <span>Tải trọng tàu (Quán tính, mớn nước & độ nghiêng)</span>
               <strong id="val-cargo-load">35%</strong>
             </div>
             <input id="rng-cargo-load" type="range" min="0" max="100" value="35" />
           </div>
 
-          <div class="control-group">
-            <div class="slider-header">
-              <span>Tốc độ gió (Căng buồm, nghiêng tàu & độ trôi đạn)</span>
-              <strong id="val-wind-speed">48%</strong>
+          <div class="control-group two-col">
+            <div>
+              <div class="slider-header"><span>Gió</span><strong id="val-wind-speed">52%</strong></div>
+              <input id="rng-wind-speed" type="range" min="0" max="100" value="52" />
             </div>
-            <input id="rng-wind-speed" type="range" min="0" max="100" value="48" />
-          </div>
-
-          <div class="control-group">
-            <div class="slider-header">
-              <span>Hướng gió thổi (Xoay trục buồm, dây thừng & cờ)</span>
-              <strong id="val-wind-dir">32° ĐB</strong>
+            <div>
+              <div class="slider-header"><span>Hướng</span><strong id="val-wind-dir">34° ĐB</strong></div>
+              <input id="rng-wind-dir" type="range" min="0" max="360" value="34" />
             </div>
-            <input id="rng-wind-dir" type="range" min="0" max="360" value="32" />
           </div>
         </section>
 
-        <!-- TAB 2: BALLISTICS, DAMAGE, CAPSIZE & SINKING -->
+        <!-- TAB 2: COMBAT, DAMAGE, CAPSIZE & SINKING -->
         <section id="tab-combat" class="tab-pane">
           <div class="control-group">
-            <label class="group-label">Đạn Đạo Vật Lý, Pháo Giật, Thủng Thân & Lật Tàu</label>
+            <label class="group-label">Thông Tin Loại Đạn Đang Nạp</label>
+            <div id="ammo-detail-box" class="perf-box"></div>
+          </div>
+
+          <div class="control-group">
+            <label class="group-label">Kích Hoạt Thử Pháo & Va Đập</label>
             <div class="btn-grid-2">
-              <button id="btn-fire-single" class="action-btn">🔥 Bắn Pháo Đơn</button>
-              <button id="btn-fire-broadside" class="action-btn accent-red">💣 Loạt Pháo Mạn Tàu</button>
-              <button id="btn-water-splash" class="action-btn accent-aqua">💦 Đạn Rơi Biển</button>
-              <button id="btn-hit-hull" class="action-btn accent-amber">💥 Bắn Trúng Thân Tàu</button>
+              <button id="btn-fire-single" class="action-btn">🔥 Bắn Thử 1 Khẩu</button>
+              <button id="btn-fire-broadside" class="action-btn accent-red">💣 Khai Hỏa Cả Mạn</button>
+              <button id="btn-water-splash" class="action-btn accent-aqua">💦 Cột Nước Biển</button>
+              <button id="btn-hit-hull" class="action-btn accent-amber">💥 Đạn Trúng Tàu Mình</button>
             </div>
           </div>
 
           <div class="control-group">
             <div class="slider-header">
-              <span>Mức hư hỏng & nước tràn khoang</span>
+              <span>Mức hư hỏng vỏ, buồm & ngập nước</span>
               <strong id="val-damage">0% (Nguyên vẹn)</strong>
             </div>
             <input id="rng-damage" type="range" min="0" max="100" value="0" />
             <div class="preset-chips">
               <button class="chip-btn" data-dmg="0">0% Mới</button>
-              <button class="chip-btn" data-dmg="28">28% Vỡ gỗ</button>
-              <button class="chip-btn" data-dmg="55">55% Ngập boong</button>
+              <button class="chip-btn" data-dmg="30">30% Thủng</button>
+              <button class="chip-btn" data-dmg="55">55% Cháy/Rách</button>
               <button class="chip-btn" data-dmg="78">78% Gãy cột</button>
               <button class="chip-btn danger" data-dmg="100">100% Chìm</button>
             </div>
           </div>
 
-          <div class="control-group">
-            <label class="group-label">Thử Vật Lý Cực Đoan (Lật Tàu, Gãy Cột, Sửa Tàu)</label>
-            <div class="btn-grid-2">
-              <button id="btn-capsize-ship" class="action-btn accent-red">🔄 Lật Nghiêng Tàu</button>
-              <button id="btn-snap-mast" class="action-btn">🪵 Gãy Cột Buồm</button>
-              <button id="btn-sink-ship" class="action-btn accent-amber">🌊 Ngập Nước & Chìm</button>
-              <button id="btn-repair-ship" class="action-btn accent-emerald">🛠️ Sửa Nguyên Vẹn 100%</button>
-            </div>
+          <div class="control-group btn-grid-2">
+            <button id="btn-capsize-ship" class="action-btn accent-red">🔄 Lật Tàu (Xem Đáy 3D)</button>
+            <button id="btn-snap-mast" class="action-btn">🪵 Gãy Cột Buồm</button>
+            <button id="btn-sink-ship" class="action-btn accent-amber">🌊 Đánh Chìm Tàu</button>
+            <button id="btn-repair-ship" class="action-btn accent-emerald">🛠️ Sửa Nguyên Vẹn 100%</button>
           </div>
         </section>
 
-        <!-- TAB 3: GERSTNER WAVES, ROGUE WAVE & WEATHER -->
+        <!-- TAB 3: 3D GERSTNER OCEAN & WEATHER -->
         <section id="tab-weather" class="tab-pane">
           <div class="control-group">
             <div class="slider-header">
-              <label class="group-label">Cấp Sóng Biển Gerstner</label>
+              <label class="group-label">Trạng Thái Đại Dương 3D Gerstner</label>
               <label class="mini-check">
-                <input id="chk-auto-sea" type="checkbox" checked /> Đổi tự nhiên
+                <input id="chk-auto-sea" type="checkbox" checked /> Tự chuyển
               </label>
             </div>
             <div class="preset-chips">
               <button class="chip-btn sea-btn" data-sea="calm">Biển lặng</button>
               <button class="chip-btn sea-btn active" data-sea="light">Sóng nhẹ</button>
               <button class="chip-btn sea-btn" data-sea="rough">Sóng lớn</button>
-              <button class="chip-btn sea-btn danger" data-sea="storm">Bão đại dương</button>
+              <button class="chip-btn sea-btn danger" data-sea="storm">Bão</button>
             </div>
             <button id="btn-summon-rogue" class="action-btn accent-aqua" style="margin-top:4px">
-              🌊 Triệu Hồi Sóng Khổng Lồ (Có Thể Lật Tàu!)
+              🌊 Tạo Sóng Thần Khổng Lồ 3D (Rogue Wave)
             </button>
           </div>
 
           <div class="control-group">
-            <label class="group-label">Bối Cảnh Thời Tiết & Ánh Sáng</label>
+            <label class="group-label">Thời Tiết & Chu Kỳ Ngày Đêm</label>
             <div class="preset-grid">
               <button class="weather-card active" data-weather="tropical_noon">☀️ Trưa Ngọc Bích</button>
               <button class="weather-card" data-weather="golden_sunset">🌅 Hoàng Hôn Vàng</button>
               <button class="weather-card" data-weather="moonlit_harbor">🌙 Đêm Trăng Cảng</button>
-              <button class="weather-card" data-weather="heavy_storm">⛈️ Mưa Bão & Sét</button>
+              <button class="weather-card" data-weather="heavy_storm">⛈️ Bão & Sấm Sét</button>
               <button class="weather-card" data-weather="dense_fog">🌫️ Sương Mù Dày</button>
               <button id="btn-trigger-lightning" class="weather-card accent-storm">⚡ Giáng Sấm Sét!</button>
             </div>
@@ -226,22 +248,17 @@
 
           <div class="control-group">
             <div class="slider-header">
-              <span>Thời gian Ngày / Đêm</span>
+              <span>Giờ trong ngày</span>
               <div class="inline-row">
-                <strong id="val-time">11:12</strong>
-                <label class="mini-check">
-                  <input id="chk-auto-time" type="checkbox" /> Tự trôi
-                </label>
+                <strong id="val-time">10:48</strong>
+                <label class="mini-check"><input id="chk-auto-time" type="checkbox" /> Tự trôi</label>
               </div>
             </div>
-            <input id="rng-time" type="range" min="0" max="240" value="112" />
+            <input id="rng-time" type="range" min="0" max="240" value="108" />
           </div>
 
           <div class="control-group">
-            <div class="slider-header">
-              <span>Biên độ sóng biển</span>
-              <strong id="val-waves">32%</strong>
-            </div>
+            <div class="slider-header"><span>Biên độ sóng 3D</span><strong id="val-waves">32%</strong></div>
             <input id="rng-waves" type="range" min="2" max="100" value="32" />
           </div>
 
@@ -257,53 +274,54 @@
           </div>
         </section>
 
-        <!-- TAB 4: COMMERCIAL CC0 SPATIAL AUDIO & 60 FPS -->
+        <!-- TAB 4: REAL FPS TELEMETRY & 31 CC0 SPATIAL AUDIO -->
         <section id="tab-audio" class="tab-pane">
+          <div class="control-group perf-box">
+            <div class="slider-header">
+              <span>Đo Hiệu Năng Thực (Unclamped Wall-Clock)</span>
+              <select id="sel-quality" class="quality-select">
+                <option value="auto" selected>Adaptive DPR (Auto)</option>
+                <option value="high">High (PC)</option>
+                <option value="mobile60">Note10+ / Mobile 60</option>
+              </select>
+            </div>
+            <div id="perf-readout" class="perf-readout">
+              FPS thực: 60 • 1% Low: 58 • 16.6 ms • Draw calls: 24
+            </div>
+          </div>
+
           <div class="control-group two-col">
             <button id="btn-audio-master" class="action-btn accent-emerald">🔊 Bật Âm Thanh Không Gian</button>
             <button id="btn-clear-debris" class="action-btn">🧹 Dọn Mảnh Vỡ</button>
           </div>
 
           <div class="control-group">
-            <div class="slider-header"><span>Âm lượng tổng</span><strong id="val-vol-master">85%</strong></div>
-            <input id="rng-vol-master" type="range" min="0" max="100" value="85" />
+            <div class="slider-header"><span>Âm lượng tổng</span><strong id="val-vol-master">82%</strong></div>
+            <input id="rng-vol-master" type="range" min="0" max="100" value="82" />
+          </div>
+
+          <div class="control-group two-col">
+            <div>
+              <div class="slider-header"><span>Biển & Gió</span><strong id="val-vol-amb">74%</strong></div>
+              <input id="rng-vol-amb" type="range" min="0" max="100" value="74" />
+            </div>
+            <div>
+              <div class="slider-header"><span>Gỗ & Buồm</span><strong id="val-vol-wood">76%</strong></div>
+              <input id="rng-vol-wood" type="range" min="0" max="100" value="76" />
+            </div>
           </div>
 
           <div class="control-group">
-            <div class="slider-header"><span>Sóng biển, mưa & gió bão (CC0 Loop)</span><strong id="val-vol-amb">78%</strong></div>
-            <input id="rng-vol-amb" type="range" min="0" max="100" value="78" />
-          </div>
-
-          <div class="control-group">
-            <div class="slider-header"><span>Gỗ kẽo kẹt, mắc cạn & buồm</span><strong id="val-vol-wood">80%</strong></div>
-            <input id="rng-vol-wood" type="range" min="0" max="100" value="80" />
-          </div>
-
-          <div class="control-group">
-            <label class="group-label">Thử 31 SFX Thu Âm Thực Tế (Spatial 3D)</label>
+            <label class="group-label">Thử 31 SFX Thu Âm Thực CC0 (Chống Rè & Chồng Tiếng)</label>
             <div class="soundboard-grid">
               <button class="sfx-btn" data-sfx="wood">🪵 Gỗ Thân Kẽo Kẹt</button>
-              <button class="sfx-btn" data-sfx="sail">⛵ Vải Buồm Đập Gió</button>
+              <button class="sfx-btn" data-sfx="sail">⛵ Vải Buồm Gió</button>
               <button class="sfx-btn" data-sfx="cannon">💣 Đại Bác Thực</button>
-              <button class="sfx-btn" data-sfx="hit">💥 Đạn Phá Gỗ</button>
-              <button class="sfx-btn" data-sfx="crash">⚓ Va Chạm & Mắc Cạn</button>
+              <button class="sfx-btn" data-sfx="explosive">🧨 Đạn Nổ Hải Pháo</button>
+              <button class="sfx-btn" data-sfx="crash">⚓ Húc Vỡ & Mắc Cạn</button>
               <button class="sfx-btn" data-sfx="splash">💦 Nước Bắn Tung</button>
               <button class="sfx-btn" data-sfx="sink">🌊 Nước Tràn & Chìm</button>
               <button class="sfx-btn" data-sfx="thunder">⚡ Sấm Rền Thực</button>
-            </div>
-          </div>
-
-          <div class="control-group perf-box">
-            <div class="slider-header">
-              <span>Chế độ 60 FPS</span>
-              <select id="sel-quality" class="quality-select">
-                <option value="auto" selected>Tự động (Auto)</option>
-                <option value="high">Đồ họa Cao (PC)</option>
-                <option value="mobile60">Android 60 FPS</option>
-              </select>
-            </div>
-            <div id="perf-readout" class="perf-readout">
-              FPS: 60 • Khung hình: 16.6 ms • Hạt VFX: 0
             </div>
           </div>
         </section>

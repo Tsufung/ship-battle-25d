@@ -1,0 +1,44 @@
+{
+  "engine": "threejs-v0.3.0",
+  "timestamp": "2026-12-25T03:31:49.210Z",
+  "results": [
+    {
+      "profile": "Desktop_1440x900",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "dpr": 1,
+      "framesSampled": 158,
+      "realAvgFps": 35.5,
+      "onePercentLowFps": 8.6,
+      "avgFrameMs": 28.17,
+      "medianFrameMs": 17.1,
+      "p99FrameMs": 116.7,
+      "avgDrawCalls": 107.7,
+      "avgTriangles": 60041,
+      "avgInputLatencyMs": 33.56,
+      "heapStartMB": 20.5,
+      "heapEndMB": 21.5
+    },
+    {
+      "profile": "Samsung_Note10Plus_1080x2280",
+      "viewport": {
+        "width": 412,
+        "height": 869
+      },
+      "dpr": 2.625,
+      "framesSampled": 210,
+      "realAvgFps": 46.7,
+      "onePercentLowFps": 10,
+      "avgFrameMs": 21.43,
+      "medianFrameMs": 16.7,
+      "p99FrameMs": 100,
+      "avgDrawCalls": 71.2,
+      "avgTriangles": 33408,
+      "avgInputLatencyMs": 47.1,
+      "heapStartMB": 29.9,
+      "heapEndMB": 16.7
+    }
+  ]
+}

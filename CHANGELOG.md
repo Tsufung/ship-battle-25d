@@ -1,5 +1,18 @@
 # CHANGELOG — ShipBattle
 
+## [0.3.0] - 2026-12-25
+### Added
+- **Three.js + WebGL2 3D Renderer (`src/render3d/`):** Chuyển đổi toàn bộ tầng đồ họa sang Three.js WebGL2 đồng thời giữ nguyên 100% phong cách tranh vẽ tay **ART LOCK Carbon** (tận dụng 36 sprite vẽ tay kết hợp lưới 3D procedural, 0 Blender, 0 khối hộp thay thế).
+- **Thân Tàu 3D Kín Nước (`src/render3d/hullBuilder3d.ts`):** Đóng 5 lớp thân tàu 3D đầy đủ mặt boong võng sheer, mạn cong tumblehome, đáy chữ V sâu, sống đáy gỗ (keel fin), pháo đồng 3D, cột buồm 3D, buồm vải 3D lưới `7×5` và hệ dây thừng 3D — không còn mỏng dính khi tàu lật nghiêng.
+- **Đại Dương 3D Gerstner & Sóng Thần Thể Tích Thực (`src/render3d/ocean3d.ts`):** Lưới mặt biển 3D biến dạng đỉnh Gerstner 4 hướng + tường Sóng Khổng Lồ (Rogue Wave) cao tới 32m đồng bộ 1:1 với lực nổi 8 điểm trên CPU; bỏ hoàn toàn vòng tròn/dải nước giả lập.
+- **3 Góc Nhìn Camera Thống Nhất (`src/render3d/cameraRig3d.ts`):** Góc nhìn thứ 3 **Sau Lái (`chase`)** kiểu *Rogue Tide Rescue*, **Top-Down (`top_down`)** 2.5D và **Điện Ảnh (`cinematic`)** chéo 3/4 — chuyển mượt, zoom, chống xuyên sóng/đảo, dùng chung 100% physics và gameplay.
+- **5 Loại Đạn Dược & Chiến Đấu Cơ Học (`src/sim/ammoTypes.ts`, `navalSimulation.ts`):** `Round Shot`, `Chain Shot`, `Bar Shot`, `Grape Shot`, `Explosive Shot` (khóa `Explosive Shot` chỉ cho tàu pháo hạng nặng); bỏ tâm ngắm, đường đạn dự kiến và vòng điểm rơi — chỉ hiển thị tầm bắn và quạt góc khai hỏa từng mạn với nạp đạn độc lập Trái/Phải.
+- **AI Hải Chiến Chiến Thuật 5 Trạng Thái (`src/sim/navalAi.ts`):** Tàu địch biết tuần tra, mượn gió tiếp cận, né va chạm đảo/đá/tàu khác, xoay mạn đã nạp đạn khai hỏa, giữ khoảng cách và rút lui xuôi gió khi hư hỏng nặng.
+- **Kiến Trúc Tối Ưu Hiệu Năng & Đo FPS Thực (`src/render3d/threeNavalWorld.ts`, `vfx3d.ts`):** Sửa lỗi tính FPS từ `dt` đã clamp; tách Fixed Timestep `60 Hz` + nội suy `interpAlpha`; gom hạt VFX bằng `THREE.InstancedMesh` + `2×2` Texture Atlas; `AdaptiveDprController`; tăng FPS thực trên cấu hình Samsung Note10+ từ `32.2 FPS` (1% Low `4.0`) lên **`46.7 FPS`** (1% Low `10.0`, Median `16.7ms ≈ 59.9 FPS`).
+
+### Preserved
+- Sao lưu nguyên trạng bản PixiJS `v0.2.0` tại nhánh Git `backup/pixijs-v0.2.0` và thư mục `backups/pixijs-v0.2.0-dist/` (có thể chạy song song tại `/pixijs-v020/`).
+
 ## [0.2.0] - 2026-12-24
 ### Added
 - **Gerstner Waves & Rogue Wave (`src/physics/gerstnerWaves.ts`):** Sóng Gerstner 4 hướng chuyển tiếp tự nhiên (*Biển lặng → Sóng nhẹ → Sóng lớn → Bão*) và **Sóng khổng lồ (Rogue Wave)** đồng bộ 1:1 giữa CPU vật lý và GLSL Ocean Shader.

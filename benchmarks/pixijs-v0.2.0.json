@@ -1,0 +1,44 @@
+{
+  "engine": "pixijs-v0.2.0",
+  "timestamp": "2026-12-25T02:50:00.511Z",
+  "results": [
+    {
+      "profile": "Desktop_1440x900",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "dpr": 1,
+      "framesSampled": 120,
+      "realAvgFps": 26.1,
+      "onePercentLowFps": 6,
+      "avgFrameMs": 38.34,
+      "medianFrameMs": 33.2,
+      "p99FrameMs": 166.7,
+      "avgDrawCalls": 17.3,
+      "avgTriangles": 4008,
+      "avgInputLatencyMs": 30.02,
+      "heapStartMB": 25.8,
+      "heapEndMB": 29.6
+    },
+    {
+      "profile": "Samsung_Note10Plus_1080x2280",
+      "viewport": {
+        "width": 412,
+        "height": 869
+      },
+      "dpr": 2.625,
+      "framesSampled": 145,
+      "realAvgFps": 32.2,
+      "onePercentLowFps": 4,
+      "avgFrameMs": 31.04,
+      "medianFrameMs": 16.8,
+      "p99FrameMs": 249.9,
+      "avgDrawCalls": 19.5,
+      "avgTriangles": 4272,
+      "avgInputLatencyMs": 28.4,
+      "heapStartMB": 27.8,
+      "heapEndMB": 19.3
+    }
+  ]
+}

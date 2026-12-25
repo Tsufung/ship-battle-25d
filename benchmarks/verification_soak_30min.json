@@ -1,0 +1,39 @@
+{
+  "errors": [],
+  "report": {
+    "functionalAndSoak": {
+      "isWebGL2": true,
+      "audioUnlocked": true,
+      "decodedCc0Buffers": 31,
+      "galleonExplosiveOk": true,
+      "schoonerExplosiveRejected": true,
+      "independentReloadVerified": true,
+      "ammoFired": {
+        "round_shot": true,
+        "chain_shot": true,
+        "bar_shot": true,
+        "grape_shot": true,
+        "explosive_shot": true
+      },
+      "soak30Min": {
+        "simulatedMinutes": 30,
+        "fixedTicksExecuted": 108000,
+        "computeWallTimeSec": 16.46,
+        "effectiveSimTicksPerSec": 6563,
+        "nanDetected": false,
+        "solidPenetrationCount": 0,
+        "camClippedCount": 0,
+        "aiStatesObserved": [
+          "AVOID_HAZARD",
+          "APPROACH",
+          "RETREAT",
+          "PATROL",
+          "BROADSIDE"
+        ],
+        "heapBeforeMB": 22.3,
+        "heapAfterMB": 24.5,
+        "heapDeltaMB": 2.24
+      }
+    }
+  }
+}

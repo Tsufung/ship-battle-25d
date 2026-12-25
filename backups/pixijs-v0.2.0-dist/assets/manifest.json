@@ -1,0 +1,182 @@
+{
+  "ship_pirate_brigantine": {
+    "file": "assets/ships/pirate_brigantine.png",
+    "w": 174,
+    "h": 540
+  },
+  "ship_pirate_galleon": {
+    "file": "assets/ships/pirate_galleon.png",
+    "w": 187,
+    "h": 540
+  },
+  "ship_royal_frigate": {
+    "file": "assets/ships/royal_frigate.png",
+    "w": 167,
+    "h": 540
+  },
+  "ship_man_o_war": {
+    "file": "assets/ships/man_o_war.png",
+    "w": 193,
+    "h": 540
+  },
+  "ship_corsair_schooner": {
+    "file": "assets/ships/corsair_schooner.png",
+    "w": 160,
+    "h": 540
+  },
+  "env_house_thatch": {
+    "file": "assets/env/house_thatch.png",
+    "w": 274,
+    "h": 280
+  },
+  "env_tavern_terracotta": {
+    "file": "assets/env/tavern_terracotta.png",
+    "w": 301,
+    "h": 255
+  },
+  "env_warehouse_timber": {
+    "file": "assets/env/warehouse_timber.png",
+    "w": 280,
+    "h": 280
+  },
+  "env_lighthouse_tower": {
+    "file": "assets/env/lighthouse_tower.png",
+    "w": 170,
+    "h": 313
+  },
+  "env_wooden_pier": {
+    "file": "assets/env/wooden_pier.png",
+    "w": 204,
+    "h": 305
+  },
+  "env_wooden_bridge": {
+    "file": "assets/env/wooden_bridge.png",
+    "w": 293,
+    "h": 158
+  },
+  "env_wooden_tdock": {
+    "file": "assets/env/wooden_tdock.png",
+    "w": 262,
+    "h": 231
+  },
+  "env_harbor_sampan": {
+    "file": "assets/env/harbor_sampan.png",
+    "w": 122,
+    "h": 268
+  },
+  "env_cargo_barrels": {
+    "file": "assets/env/cargo_barrels.png",
+    "w": 190,
+    "h": 154
+  },
+  "env_palms_triple": {
+    "file": "assets/env/palms_triple.png",
+    "w": 300,
+    "h": 286
+  },
+  "env_palm_single": {
+    "file": "assets/env/palm_single.png",
+    "w": 279,
+    "h": 288
+  },
+  "env_jungle_bush": {
+    "file": "assets/env/jungle_bush.png",
+    "w": 292,
+    "h": 259
+  },
+  "env_cliff_boulder": {
+    "file": "assets/env/cliff_boulder.png",
+    "w": 291,
+    "h": 267
+  },
+  "env_sea_rocks": {
+    "file": "assets/env/sea_rocks.png",
+    "w": 269,
+    "h": 209
+  },
+  "env_beach_cove_small": {
+    "file": "assets/env/beach_cove_small.png",
+    "w": 299,
+    "h": 219
+  },
+  "env_coral_staghorn": {
+    "file": "assets/env/coral_staghorn.png",
+    "w": 268,
+    "h": 243
+  },
+  "env_coral_brain_fan": {
+    "file": "assets/env/coral_brain_fan.png",
+    "w": 278,
+    "h": 251
+  },
+  "env_coral_anemone_rock": {
+    "file": "assets/env/coral_anemone_rock.png",
+    "w": 267,
+    "h": 233
+  },
+  "fx_breach_hole": {
+    "file": "assets/fx/breach_hole.png",
+    "w": 294,
+    "h": 262
+  },
+  "fx_flooded_crater": {
+    "file": "assets/fx/flooded_crater.png",
+    "w": 311,
+    "h": 246
+  },
+  "fx_scorched_planks": {
+    "file": "assets/fx/scorched_planks.png",
+    "w": 299,
+    "h": 251
+  },
+  "fx_snapped_mast": {
+    "file": "assets/fx/snapped_mast.png",
+    "w": 266,
+    "h": 271
+  },
+  "fx_torn_sail_cream": {
+    "file": "assets/fx/torn_sail_cream.png",
+    "w": 295,
+    "h": 271
+  },
+  "fx_torn_sail_pirate": {
+    "file": "assets/fx/torn_sail_pirate.png",
+    "w": 283,
+    "h": 267
+  },
+  "fx_debris_planks": {
+    "file": "assets/fx/debris_planks.png",
+    "w": 277,
+    "h": 233
+  },
+  "fx_debris_barrels": {
+    "file": "assets/fx/debris_barrels.png",
+    "w": 258,
+    "h": 225
+  },
+  "fx_debris_crate_wheel": {
+    "file": "assets/fx/debris_crate_wheel.png",
+    "w": 270,
+    "h": 226
+  },
+  "env_island_crescent_bay": {
+    "file": "assets/env/island_crescent_bay.png",
+    "w": 410,
+    "h": 347
+  },
+  "env_island_rocky_headland": {
+    "file": "assets/env/island_rocky_headland.png",
+    "w": 426,
+    "h": 354
+  },
+  "env_island_village_peninsula": {
+    "file": "assets/env/island_village_peninsula.png",
+    "w": 435,
+    "h": 413
+  },
+  "env_island_atoll_sandbank": {
+    "file": "assets/env/island_atoll_sandbank.png",
+    "w": 388,
+    "h": 338
+  }
+}
