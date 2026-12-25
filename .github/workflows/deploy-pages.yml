@@ -1,4 +1,4 @@
-name: Deploy ShipBattle 2.5D Demo to GitHub Pages
+name: Deploy ShipBattle Three.js WebGL2 (+ PixiJS Backup) to GitHub Pages
 
 on:
   push:
@@ -32,6 +32,11 @@ jobs:
 
       - name: Build production bundle
         run: npm run build
+
+      - name: Include preserved PixiJS v0.2.0 at /pixijs-v020/
+        run: |
+          mkdir -p dist/pixijs-v020
+          cp -r backups/pixijs-v0.2.0-dist/* dist/pixijs-v020/
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
